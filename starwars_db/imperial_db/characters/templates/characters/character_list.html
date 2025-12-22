@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Имперская база данных — Персонажи</title>
+    <style>
+        body { background: #000; color: #ffcc00; font-family: Arial; padding: 20px; }
+        h1 { text-align: center; }
+        ul { list-style: none; padding: 0; }
+        li { margin: 10px 0; }
+        a { color: #ffcc00; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h1>🌌 Все персонажи вселенной Star Wars</h1>
+    <ul>
+        {% for char in characters %}
+            <li><a href="{% url 'character_detail' char.id %}">{{ char.name }}</a></li>
+        {% empty %}
+            <li>Нет персонажей</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

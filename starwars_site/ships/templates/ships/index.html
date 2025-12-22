@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Корабли Star Wars</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            background: #000;
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #ffcc00;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+        }
+        .ships-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .ship-card {
+            background: #111;
+            border-radius: 12px;
+            overflow: hidden;
+            width: 300px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .ship-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255,204,0,0.3);
+        }
+        .ship-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #222;
+        }
+        .ship-info {
+            padding: 16px;
+            text-align: center;
+        }
+        .ship-name {
+            font-size: 1.3em;
+            margin: 10px 0;
+            color: #ffcc00;
+        }
+        .view-button {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 20px;
+            background: #ffcc00;
+            color: #000;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .view-button:hover {
+            background: #ffd966;
+        }
+    </style>
+</head>
+<body>
+    <h1>🌌 Корабли Вселенной Star Wars</h1>
+    <div class="ships-grid">
+        {% for ship in ships %}
+            <div class="ship-card">
+                <img src="{{ ship.image }}" alt="{{ ship.name }}" class="ship-image" onerror="this.src='https://starwars-visualguide.com/assets/img/placeholder.jpg'">
+                <div class="ship-info">
+                    <div class="ship-name">{{ ship.name }}</div>
+                    <a href="{% url 'starship_detail' ship.id %}" class="view-button">Подробнее</a>
+                </div>
+            </div>
+        {% empty %}
+            <p style="text-align: center; width: 100%;">Корабли не найдены</p>
+        {% endfor %}
+    </div>
+</body>
+</html>

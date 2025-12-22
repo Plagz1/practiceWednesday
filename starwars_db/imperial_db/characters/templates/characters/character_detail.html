@@ -1,0 +1,14 @@
+<h2>{{ character.name }}</h2>
+<p><strong>Родной мир:</strong> {{ character.homeworld }}</p>
+<p><strong>Рост:</strong> {{ character.height }} см</p>
+<p><strong>Масса:</strong> {{ character.mass }} кг</p>
+<p><strong>Пол:</strong> {{ character.gender }}</p>
+<p><strong>Год рождения:</strong> {{ character.birth_year }}</p>
+
+{% if character.starship %}
+    <p><strong>Корабль:</strong> <a href="{% url 'starship_detail' character.starship.id %}">{{ character.starship.name }}</a></p>
+{% else %}
+    <p>Корабль неизвестен</p>
+{% endif %}
+
+<p><a href="{% url 'character_list' %}">← Назад к списку</a></p>

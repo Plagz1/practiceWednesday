@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ ship.name }} — Star Wars</title>
+    <style>
+        body {
+            background: #000;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            margin: 0;
+        }
+        .detail-card {
+            max-width: 700px;
+            margin: 0 auto;
+            background: #111;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(255,204,0,0.3);
+        }
+        .ship-banner {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        .content {
+            padding: 25px;
+        }
+        h1 {
+            color: #ffcc00;
+            text-align: center;
+            margin-top: 0;
+        }
+        .prop {
+            margin: 12px 0;
+        }
+        .label {
+            color: #aaa;
+            font-weight: bold;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #ffcc00;
+            text-decoration: none;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="detail-card">
+        <img src="https://starwars-visualguide.com/assets/img/starships/{{ ship.url|cut:'https://swapi.dev/api/starships/'|cut:'/' }}"
+             alt="{{ ship.name }}"
+             class="ship-banner"
+             onerror="this.src='https://starwars-visualguide.com/assets/img/placeholder.jpg'">
+        <div class="content">
+            <h1>{{ ship.name }}</h1>
+            <div class="prop"><span class="label">Модель:</span> {{ ship.model }}</div>
+            <div class="prop"><span class="label">Производитель:</span> {{ ship.manufacturer }}</div>
+            <div class="prop"><span class="label">Длина:</span> {{ ship.length }} м</div>
+            <div class="prop"><span class="label">Макс. скорость (в атмосфере):</span> {{ ship.max_atmosphering_speed }}</div>
+            <div class="prop"><span class="label">Экипаж:</span> {{ ship.crew }}</div>
+            <div class="prop"><span class="label">Пассажиры:</span> {{ ship.passengers }}</div>
+            <div class="prop"><span class="label">Грузоподъёмность:</span> {{ ship.cargo_capacity }} кг</div>
+            <div class="prop"><span class="label">Класс корабля:</span> {{ ship.starship_class }}</div>
+
+            <a href="{% url 'index' %}" class="back-link">← Назад к списку кораблей</a>
+        </div>
+    </div>
+</body>
+</html>
